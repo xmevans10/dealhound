@@ -1,8 +1,8 @@
 # DealHound
 
-Account-free, on-demand physical product deal search in your agent. The agent supplies interests and filters on every request. No website watchlist, server-side shopping profile, OAuth, purchases or automatic alerts.
+DealHound is an account-free MCP link formatter. Its live tool, `purchase_link`, takes a direct Amazon.com product URL you or your agent already found and returns a tagged product URL and affiliate disclosure. Show the disclosure alongside the link. The tool does not search for products, verify prices or inventory, or place orders. Search pages, carts, checkout pages, other merchants, and URLs carrying another publisher’s affiliate tag are not supported.
 
-Production target: `worker/` uses the official TypeScript MCP SDK on Cloudflare Workers with static assets, anonymous read-only search, bounded retailer API/feed fetching and a shared request limit. No database or identity provider is required. Legacy Python files in `chatgpt-plugin/` are historical prototypes and must not be deployed.
+The hosted MCP endpoint is `https://dealhound.xmevans10.workers.dev/mcp`. The TypeScript worker in `worker/` runs on Cloudflare Workers and does not require OAuth or a user account. The legacy Python files in `chatgpt-plugin/` are historical prototypes and must not be deployed.
 
 ## Check and build
 ```sh
@@ -15,4 +15,4 @@ npm run build --prefix worker
 
 See [deployment](docs/DEPLOYMENT.md), [launch plan](docs/LAUNCH_PLAN.md), [source review](docs/SOURCE_REVIEW.md) and [submission](docs/SUBMISSION.md).
 
-The site and MCP service are deployed on Cloudflare. Public launch still requires live source credentials, real ChatGPT testing and directory approval. See [data-source activation](docs/DATA_SOURCES.md). Muse support is planned. Feed fetching is disabled until reuse terms are verified; public availability alone is not a license to repackage content.
+The public [ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6abfc859e82c81919d9b55f5dc92232a) and [MCPServers.org listing](https://mcpservers.org/servers/xmevans10/dealhound) describe the hosted service. A directory listing does not establish eligibility for Amazon commissions in ChatGPT or another MCP client. Retailer search and feeds are not part of the live tool. See [data-source activation](docs/DATA_SOURCES.md).
